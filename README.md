@@ -12,10 +12,6 @@ Slophunter brings linting, typing, security, dead-code detection, complexity,
 and documentation checks into one CLI. Enable tests to measure coverage-based
 CRAP scores and identify complex functions that need better tests or refactoring.
 
-> **Status:** Installable from source or a built wheel. Not yet published to
-> PyPI. CI templates are included; hosted CI has not been verified. Badges
-> describe supported features, not live build results.
-
 [Installation](#installation) · [Quick start](#quick-start) ·
 [Checks](#checks) · [CI](#continuous-integration) ·
 [API docs](#api-documentation) · [Contributing](#contributing)
