@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slophunter"
 version = "0.1.0"
-description = "Strict Python guardrails with complexity and coverage risk scoring"
+description = "code guardrails that enforce strict formatting and code practices to improve code quality."
 requires-python = ">=3.12"
 readme = "README.md"
 dependencies = [
@@ -20,6 +20,19 @@ dependencies = [
     "spydlog>=1.0.1",
     "defusedxml>=0.7.1",
 ]
+license = "MIT"
+authors = [
+  { name = "Divyesh Kamalanaban", email = "divyeshtalkswork@gmail.com" },
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
 
 [project.scripts]
 slophunter = "slophunter.cli:main"
@@ -35,3 +48,8 @@ docs = [
 [tool.pylint.main]
 # Inspect the installed native logging binding rather than guessing its members.
 extension-pkg-allow-list = ["spydlog.spydlog"]
+
+[project.urls]
+Homepage = "https://github.com/Divyesh-Kamalanaban/slophunter"
+Repository = "https://github.com/Divyesh-Kamalanaban/slophunter"
+Issues = "https://github.com/Divyesh-Kamalanaban/slophunter/issues"
