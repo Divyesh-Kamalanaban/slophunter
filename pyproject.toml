@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slophunter"
+version = "0.1.0"
+description = "Strict Python guardrails with complexity and coverage risk scoring"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "ruff>=0.15,<1",
+    "ty>=0.0.20,<1",
+    "pylint>=4,<5",
+    "bandit>=1.8,<2",
+    "vulture>=2.14,<3",
+    "radon>=6,<7",
+    "coverage>=7,<8",
+    "pytest>=8,<10",
+    "spydlog>=1.0.1",
+    "defusedxml>=0.7.1",
+]
+
+[project.scripts]
+slophunter = "slophunter.cli:main"
+
+[tool.setuptools.package-data]
+slophunter = ["ruff.toml"]
+
+[dependency-groups]
+docs = [
+    "sphinx>=9.1.1",
+]
+
+[tool.pylint.main]
+# Inspect the installed native logging binding rather than guessing its members.
+extension-pkg-allow-list = ["spydlog.spydlog"]

@@ -1,0 +1,16 @@
+target-version = "py312"
+line-length = 88
+unsafe-fixes = false
+[lint]
+select = ["ALL"]
+ignore = ["COM812", "ISC001", "Q000", "Q001", "Q002", "Q003", "D203", "D213"]
+[lint.per-file-ignores]
+"**/tests/**/*.py" = ["S101"]
+[lint.mccabe]
+max-complexity = 10
+[lint.flake8-type-checking]
+strict = true
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+[format]
+docstring-code-format = true
