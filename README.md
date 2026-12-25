@@ -22,7 +22,7 @@ CRAP scores and identify complex functions that need better tests or refactoring
 
 ## Features
 
-- **One quality gate:** Ruff, ty, Pylint, Bandit, Vulture, and Radon.
+- **One tool that manages all:** Ruff, ty, Pylint, Bandit, Vulture, and Radon.
 - **Structural guardrails:** small functions, explicit annotations, and Sphinx API docstrings.
 - **Risk scoring:** optional pytest execution with fresh coverage and CRAP checks.
 - **CI output:** JSON, JUnit XML, GitHub annotations, and nonzero failure statuses.
@@ -36,14 +36,7 @@ project and its test dependencies.
 From a local checkout:
 
 ```sh
-python -m pip install /path/to/slophunter
-```
-
-Or build and install a wheel from the Slophunter repository:
-
-```sh
-uv build
-python -m pip install dist/slophunter-0.1.0-py3-none-any.whl
+pip install slophunter
 ```
 
 ## Quick start
@@ -104,7 +97,7 @@ CRAP = complexity² × (1 − statement coverage)³ + complexity
 Coverage is a fraction from zero to one. Each test-enabled run uses fresh,
 isolated coverage data; existing coverage files are never reused. Only scores
 above the configured threshold are reported. Test failures and collecting no
-tests both fail the gate.
+tests both fail the check.
 
 The score uses **statement coverage**, not branch coverage. Nested-function
 line ranges can overlap, so scores are an approximation. Coverage measures
@@ -132,13 +125,13 @@ python -m slophunter --help
 | `--timeout` | `300` | Maximum seconds per external command |
 
 Console logs go to stderr without ANSI color. Child output is captured and
-logged when each gate finishes. File logging uses the same severity threshold.
+logged when each check finishes. File logging uses the same severity threshold.
 GitHub annotations go to stdout.
 
 | Exit code | Meaning |
 | --- | --- |
 | `0` | All checks passed |
-| `1` | A quality gate, test, or tool execution failed |
+| `1` | A quality check, test, or tool execution failed |
 | `2` | Invalid CLI arguments |
 
 Timeouts count as failures. Reports are written after completed runs, including
@@ -160,7 +153,7 @@ slophunter . --tests --ci github --json-report artifacts/slophunter.json --junit
 ```
 
 Upload artifacts even when checks fail. JSON preserves tool output and exit
-codes; JUnit contains cases for recorded gates and findings. Keep the CLI's
+codes; JUnit contains cases for recorded findings. Keep the CLI's
 nonzero exit status so failed checks block the CI job.
 
 ## API documentation
