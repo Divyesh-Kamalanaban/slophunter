@@ -189,5 +189,4 @@ private source data before sharing logs.
 
 ## License
 
-A license has not been selected yet. This repository does not currently grant
-an open-source license; a license must be added before an open-source release.
+[MIT](LICENSE)
