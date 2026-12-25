@@ -1,0 +1,12 @@
+# Install Slophunter from your private wheel/index in other projects.
+slophunter:
+  image: python:3.12
+  script:
+    - python -m pip install .
+    - slophunter . --tests --json-report artifacts/slophunter.json --junit-report artifacts/slophunter.xml
+  artifacts:
+    when: always
+    paths:
+      - artifacts/
+    reports:
+      junit: artifacts/slophunter.xml

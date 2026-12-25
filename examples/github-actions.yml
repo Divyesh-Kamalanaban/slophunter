@@ -1,0 +1,20 @@
+# Copy into .github/workflows/slophunter.yml in this repository.
+name: Slophunter
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: slophunter . --tests --ci github --log-file artifacts/slophunter.log --json-report artifacts/slophunter.json --junit-report artifacts/slophunter.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slophunter-results
+          path: artifacts/
